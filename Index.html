@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shashank!</title>
+    <style>
+        :root {
+            --bg-color: #ffe6e9;
+            --card-bg: #ffffff;
+            --accent-color: #ff4d6d;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 40px 20px 20px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #777;
+        }
+
+        /* Music Controls */
+        .music-control {
+            margin: 15px 0;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff758f;
+        }
+
+        /* Message Cards */
+        .messages-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            line-height: 1.6;
+        }
+
+        /* Cake & Candle Section */
+        .cake-section {
+            margin: 40px 0;
+        }
+
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #f4a261;
+            margin: 0 auto;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: 0 4px 0 #e76f51;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #e9c46a;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: #2a9d8f;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: #e76f51;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px #f4a261;
+            animation: flicker 0.6s infinite alternate;
+            cursor: pointer;
+        }
+
+        .flame.off {
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Balloon Section */
+        .balloon-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 75px;
+            background-color: var(--accent-color);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 28px;
+            width: 0;
+            height: 0;
+            border-left: 2px solid transparent;
+            border-right: 2px solid transparent;
+            border-bottom: 8px solid var(--accent-color);
+        }
+
+        .balloon.popped {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Shashank! ❤️</h1>
+        <p class="subtitle">To the most amazing person in my life</p>
+    </header>
+
+    <div class="music-control">
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        <button class="btn" onclick="toggleMusic()" id="music-btn">🎵 Play Music</button>
+    </div>
+
+    <div class="messages-container">
+        <div class="card">
+            <h3>To My Favorite Person</h3>
+            <p>Every single day with you feels like a blessing, Shashank. Thank you for bringing so much warmth, laughter, and love into my life. [EDIT THIS TEXT IN HTML]</p>
+        </div>
+        <div class="card">
+            <h3>A Special Wish</h3>
+            <p>I hope this year brings you as much happiness as you bring to everyone around you. May all your goals and dreams come true! [EDIT THIS TEXT IN HTML]</p>
+        </div>
+    </div>
+
+    <div class="cake-section">
+        <h2>Make a Wish! 🎂</h2>
+        <p>Click the flame or click the button below to blow out the candle.</p>
+        <div style="height: 80px;"></div>
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame" onclick="blowCandle()"></div>
+            </div>
+        </div>
+        <br><br>
+        <button class="btn" onclick="blowCandle()">💨 Blow Out Candle</button>
+        <p id="wish-status" style="font-weight: bold; color: var(--accent-color); margin-top: 15px;"></p>
+    </div>
+
+    <div>
+        <h2>Pop the Balloons! 🎈</h2>
+        <p>Click on each balloon to pop it and reveal a surprise!</p>
+        <div class="balloon-container" id="balloon-box">
+            <div class="balloon" style="background-color: #ff4d6d;" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #4ea8de;" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #ffd166;" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #06d6a0;" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #9d4edd;" onclick="popBalloon(this)"></div>
+        </div>
+    </div>
+
+    <footer>
+        Made with ❤️ for Shashank
+    </footer>
+
+    <script>
+        // Music Player Toggle
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerText = '⏸️ Pause Music';
+            } else {
+                music.pause();
+                musicBtn.innerText = '🎵 Play Music';
+            }
+        }
+
+        // Blow Candle Logic
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const status = document.getElementById('wish-status');
+            
+            if (!flame.classList.contains('off')) {
+                flame.classList.add('off');
+                status.innerText = "✨ Your wish has been sent to the universe, Shashank! ✨";
+            }
+        }
+
+        // Pop Balloon Logic
+        let poppedCount = 0;
+        function popBalloon(element) {
+            if (!element.classList.contains('popped')) {
+                element.classList.add('popped');
+                poppedCount++;
+                
+                if (poppedCount === 5) {
+                    setTimeout(() => {
+                        alert("🎉 You popped all the balloons! I love you, Shashank!");
+                    }, 200);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
