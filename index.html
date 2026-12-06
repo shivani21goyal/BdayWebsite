@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shashank!</title>
+    <style>
+        :root {
+            --bg-color: #ffe6e9;
+            --card-bg: #ffffff;
+            --accent-color: #ff4d6d;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 40px 20px 20px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #777;
+        }
+
+        /* Music Controls */
+        .music-control {
+            margin: 15px 0;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff758f;
+        }
+
+        /* Message Cards */
+        .messages-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            line-height: 1.6;
+        }
+
+        /* Scratch Card Section */
+        .scratch-section {
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .scratch-wrapper {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            margin: 15px auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .scratch-secret {
+            padding: 20px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            z-index: 1;
+        }
+
+        .scratch-secret strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* December 2026 Calendar Section */
+        .calendar-section {
+            max-width: 380px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .calendar-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 22px 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .calendar-header {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .calendar-weekday {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #999;
+            padding-bottom: 6px;
+        }
+
+        .calendar-day {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .calendar-day.heart-day {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 0.88rem;
+            animation: heartbeat 1.4s infinite ease-in-out;
+        }
+
+        .calendar-day.heart-day svg {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            filter: drop-shadow(0 2px 4px rgba(255, 77, 109, 0.35));
+        }
+
+        .calendar-day.heart-day span {
+            position: relative;
+            z-index: 2;
+            margin-top: -2px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+
+        /* Cake & Candle Section */
+        .cake-section {
+            margin: 40px 0;
+        }
+
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #f4a261;
+            margin: 0 auto;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            box-shadow: 0 4px 0 #e76f51;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #e9c46a;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: #2a9d8f;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: #e76f51;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px #f4a261;
+            animation: flicker 0.6s infinite alternate;
+            cursor: pointer;
+        }
+
+        .flame.off {
+            display: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Balloon Section */
+        .balloon-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 75px;
+            background-color: var(--accent-color);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 28px;
+            width: 0;
+            height: 0;
+            border-left: 2px solid transparent;
+            border-right: 2px solid transparent;
+            border-bottom: 8px solid var(--accent-color);
+        }
+
+        .balloon.popped {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        /* Revealed Balloon Photos */
+        .balloon-photos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 720px;
+            margin: 25px auto 10px;
+            padding: 0 20px;
+        }
+
+        .photo-reveal {
+            display: none;
+            background: var(--card-bg);
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 190px;
+            animation: popIn 0.35s ease;
+        }
+
+        .photo-reveal.revealed {
+            display: block;
+        }
+
+        .photo-reveal img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .photo-caption {
+            font-size: 0.85rem;
+            color: var(--text-color);
+            margin-top: 6px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, love! ❤️</h1>
+        <p class="subtitle">Every Love Song Makes Sense Because of You</p>
+    </header>
+
+    <div class="music-control">
+        <audio id="bg-music" loop>
+            <source src="videoplayback.mp4" type="audio/mp4">
+            <!-- <source src="videoplayback.webm" type="audio/webm"> -->
+             Your browser does not support the audio element.
+            </audio>
+        <button class="btn" onclick="toggleMusic()" id="music-btn">🎵 Play Music</button>
+    </div>
+
+    <div class="messages-container">
+        <div class="card">
+            <h3>To My Favorite Person</h3>
+            <p>The one who makes me laugh like no one else ever could,from our very first day, I felt a lifetime pull toward you. Thank you for being my favorite part of every day. Stay mine always.</p>
+        </div>
+        <div class="card">
+            <h3>A Special Wish</h3>
+            <p> Happy birthday to my favourite ❤️<br>
+Here's to a lifetime of listening to my endless talks, tolerating my drama and being equally dramatic yourself.<br>
+Stay awesome 😘 and stay mine ❤️</p>
+        </div>
+    </div>
+
+    <div class="scratch-section">
+        <h2>Scratch to Reveal a Secret 🎁</h2>
+        <p>Rub or swipe over the card below!</p>
+        <div class="scratch-wrapper">
+            <div class="scratch-secret">
+                <strong>For You, love 💕</strong>
+                No matter where life takes us, my favorite place is always right next to you.
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+        </div>
+    </div>
+
+    <div class="calendar-section">
+        <h2>A Day to Remember 📅</h2>
+        <div class="calendar-card">
+            <div class="calendar-header">December 2026</div>
+            <div class="calendar-grid">
+                <div class="calendar-weekday">Sun</div>
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+
+                <!-- December 2026 starts on Tuesday -->
+                <div class="calendar-day"></div>
+                <div class="calendar-day"></div>
+                <div class="calendar-day">1</div>
+                <div class="calendar-day">2</div>
+                <div class="calendar-day">3</div>
+                <div class="calendar-day">4</div>
+                <div class="calendar-day">5</div>
+
+                <div class="calendar-day">6</div>
+                <div class="calendar-day">7</div>
+                <div class="calendar-day">8</div>
+                <div class="calendar-day">9</div>
+                <div class="calendar-day">10</div>
+                <div class="calendar-day">11</div>
+                <div class="calendar-day">12</div>
+
+                <div class="calendar-day">13</div>
+                <div class="calendar-day">14</div>
+                <div class="calendar-day">15</div>
+                <div class="calendar-day">16</div>
+                <div class="calendar-day">17</div>
+                <div class="calendar-day">18</div>
+                <div class="calendar-day">19</div>
+
+                <div class="calendar-day">20</div>
+                <div class="calendar-day heart-day" title="Happy Birthday Shashank!">
+                    <svg viewBox="0 0 32 29.6" aria-hidden="true">
+                        <path fill="#ff4d6d" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                    </svg>
+                    <span>21</span>
+                </div>
+                <div class="calendar-day">22</div>
+                <div class="calendar-day">23</div>
+                <div class="calendar-day">24</div>
+                <div class="calendar-day">25</div>
+                <div class="calendar-day">26</div>
+
+                <div class="calendar-day">27</div>
+                <div class="calendar-day">28</div>
+                <div class="calendar-day">29</div>
+                <div class="calendar-day">30</div>
+                <div class="calendar-day">31</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cake-section">
+        <h2>Make a Wish! 🎂</h2>
+        <p>Click the flame or click the button below to blow out the candle.</p>
+        <div style="height: 80px;"></div>
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame" onclick="blowCandle()"></div>
+            </div>
+        </div>
+        <br><br>
+        <button class="btn" onclick="blowCandle()">💨 Blow Out Candle</button>
+        <p id="wish-status" style="font-weight: bold; color: var(--accent-color); margin-top: 15px;"></p>
+    </div>
+
+    <div>
+        <h2>Pop the Balloons! 🎈</h2>
+        <p>Click on each balloon to pop it and reveal a surprise!</p>
+        <div class="balloon-container" id="balloon-box">
+            <div class="balloon" style="background-color: #ff4d6d;" data-photo="photo-1" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #4ea8de;" data-photo="photo-2" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #ffd166;" data-photo="photo-3" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #06d6a0;" data-photo="photo-4" onclick="popBalloon(this)"></div>
+            <div class="balloon" style="background-color: #9d4edd;" data-photo="photo-5" onclick="popBalloon(this)"></div>
+        </div>
+
+        <div class="balloon-photos" id="balloon-photos">
+            <div class="photo-reveal" id="photo-1">
+                <img src="photo1.jpg" alt="Memory 1">
+                <div class="photo-caption">Us ❤️</div>
+            </div>
+            <div class="photo-reveal" id="photo-2">
+                <img src="photo2.jpg" alt="Memory 2">
+                <div class="photo-caption">Favorite moment ✨</div>
+            </div>
+            <div class="photo-reveal" id="photo-3">
+                <img src="photo3.jpg" alt="Memory 3">
+                <div class="photo-caption">Always smiling 😊</div>
+            </div>
+            <div class="photo-reveal" id="photo-4">
+                <img src="photo4.jpg" alt="Memory 4">
+                <div class="photo-caption">Together forever 🥰</div>
+            </div>
+            <div class="photo-reveal" id="photo-5">
+                <img src="photo5.jpg" alt="Memory 5">
+                <div class="photo-caption">Happy Birthday! 🎉</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Made with ❤️ for my love
+    </footer>
+
+    <script>
+        // Music Player Toggle
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerText = '⏸️ Pause Music';
+            } else {
+                music.pause();
+                musicBtn.innerText = '🎵 Play Music';
+            }
+        }
+
+        // Scratch Card Logic
+        (function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            const wrapper = canvas.parentElement;
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+
+            function setupCanvas() {
+                const rect = wrapper.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+
+                ctx.globalCompositeOperation = 'source-over';
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                gradient.addColorStop(0, '#ff758f');
+                gradient.addColorStop(1, '#ff4d6d');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px "Segoe UI", Tahoma, Geneva, Verdana, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('✨ Scratch Here ✨', canvas.width / 2, canvas.height / 2);
+            }
+
+            function getPosition(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            function scratchAt(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getPosition(e);
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                scratchAt(e);
+            });
+            window.addEventListener('mouseup', () => {
+                isDrawing = false;
+            });
+            canvas.addEventListener('mousemove', scratchAt);
+
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                scratchAt(e);
+            }, { passive: false });
+            window.addEventListener('touchend', () => {
+                isDrawing = false;
+            });
+            canvas.addEventListener('touchmove', scratchAt, { passive: false });
+
+            setupCanvas();
+        })();
+
+        // Blow Candle Logic
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const status = document.getElementById('wish-status');
+            
+            if (!flame.classList.contains('off')) {
+                flame.classList.add('off');
+                status.innerText = "✨ Your wish has been sent to the universe, Shashank! ✨";
+            }
+        }
+
+        // Pop Balloon Logic
+        let poppedCount = 0;
+        function popBalloon(element) {
+            if (!element.classList.contains('popped')) {
+                element.classList.add('popped');
+                poppedCount++;
+
+                const photoId = element.getAttribute('data-photo');
+                const photoCard = document.getElementById(photoId);
+                if (photoCard) {
+                    photoCard.classList.add('revealed');
+                }
+                
+                if (poppedCount === 5) {
+                    setTimeout(() => {
+                        alert("🎉 You popped all the balloons! I love you, Shashank!");
+                    }, 200);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
