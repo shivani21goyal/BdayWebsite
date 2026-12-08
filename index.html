@@ -154,6 +154,23 @@
             z-index: 9999;
         }
 
+        /* Full-Screen Sparkles */
+#sparkle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > *:not(canvas) {
+    position: relative;
+    z-index: 1;
+}
+        
+
         /* December 2026 Calendar Section */
         .calendar-section {
             max-width: 380px;
@@ -383,6 +400,7 @@
 <body>
 
     <canvas id="party-canvas"></canvas>
+    <canvas id="sparkle-canvas"></canvas>
 
     <header>
         <h1>Happy Birthday, love! ❤️</h1>
@@ -661,6 +679,93 @@ Stay awesome 😘 and stay mine ❤️</p>
                 }
             }
         }
+        // Full-Screen Ambient Sparkles
+(function initSparkles() {
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let sparkles = [];
+    const sparkleCount = 65;
+
+    function resizeSparkleCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    function createSparkle() {
+        return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 4 + 2,
+            alpha: Math.random(),
+            deltaAlpha: (Math.random() * 0.025 + 0.008) * (Math.random() < 0.5 ? 1 : -1),
+            driftX: (Math.random() - 0.5) * 0.25,
+            driftY: (Math.random() - 0.5) * 0.25,
+            color: Math.random() < 0.65 ? '#ffffff' : '#ffd166'
+        };
+    }
+
+    function drawFourPointStar(x, y, radius, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+
+        const spikes = 4;
+        const innerRadius = radius * 0.32;
+
+        for (let i = 0; i < spikes * 2; i++) {
+            const r = i % 2 === 0 ? radius : innerRadius;
+            const angle = (i * Math.PI) / spikes;
+            const sx = x + Math.cos(angle) * r;
+            const sy = y + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+        }
+
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    }
+
+    resizeSparkleCanvas();
+    window.addEventListener('resize', resizeSparkleCanvas);
+
+    for (let i = 0; i < sparkleCount; i++) {
+        sparkles.push(createSparkle());
+    }
+
+    function animateSparkles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        sparkles.forEach((s) => {
+            s.x += s.driftX;
+            s.y += s.driftY;
+            s.alpha += s.deltaAlpha;
+
+            if (s.alpha <= 0.05) {
+                s.alpha = 0.05;
+                s.deltaAlpha = Math.abs(s.deltaAlpha);
+            } else if (s.alpha >= 1) {
+                s.alpha = 1;
+                s.deltaAlpha = -Math.abs(s.deltaAlpha);
+            }
+
+            if (s.x < -10) s.x = canvas.width + 10;
+            if (s.x > canvas.width + 10) s.x = -10;
+            if (s.y < -10) s.y = canvas.height + 10;
+            if (s.y > canvas.height + 10) s.y = -10;
+
+            drawFourPointStar(s.x, s.y, s.size, s.color, s.alpha);
+        });
+
+        requestAnimationFrame(animateSparkles);
+    }
+
+    animateSparkles();
+})();
+        
     </script>
 </body>
 </html>
